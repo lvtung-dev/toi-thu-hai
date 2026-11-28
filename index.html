@@ -257,6 +257,7 @@ section { isolation: isolate; }
 @keyframes ping { 70% { box-shadow: 0 0 0 18px rgba(246, 176, 110, 0), 0 0 26px var(--amber); } }
 .pin-label { position: absolute; top: 50%; left: 24px; transform: translateY(-50%); white-space: nowrap; font: 600 var(--fs-xs)/1 var(--sans); color: var(--text); background: rgba(14, 11, 24, .88); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 214, 190, .25); }
 .pin-wrap.left .pin-label { left: auto; right: 24px; }
+.pin-wrap.below .pin-label { top: 28px; left: 50%; transform: translateX(-50%); }
 .leaflet-control-attribution { background: rgba(14, 11, 24, .75) !important; color: var(--muted) !important; font-size: var(--fs-xs) !important; max-width: 72%; white-space: normal; line-height: 1.4; }
 .leaflet-control-attribution a { color: var(--rose-soft) !important; }
 .leaflet-bar a { background: #1e1630 !important; color: var(--text) !important; border-color: var(--line) !important; width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: var(--fs-lg) !important; }
@@ -454,40 +455,38 @@ section { isolation: isolate; }
     <div class="wrap">
       <div class="s-head reveal">
         <p class="kicker"><svg class="i"><use href="#i-food"/></svg>Ăn tối</p>
-        <h2>Ăn gì <em>gần đây?</em></h2>
-        <p class="s-sub">Đều cách Trustify vài phút.</p>
+        <h2>Ăn gì <em>tối nay?</em></h2>
+        <p class="s-sub">Món Nhật hoặc bít tết, nhẹ nhàng.</p>
       </div>
       <div class="grid grid-2" role="radiogroup" aria-label="Chọn quán ăn tối">
         <label class="opt reveal">
-          <span class="badge">Có sân thượng</span>
-          <input type="radio" name="dinner" value="chillthai" checked data-name="Chill Thái">
+          <span class="badge">Có phòng VIP</span>
+          <input type="radio" name="dinner" value="yen" checked data-name="Yen Sushi &amp; Sake Pub">
           <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
-          <p class="opt-kicker">Món Thái · chua cay</p>
-          <h3>Chill Thái</h3>
-          <p>Pad Thái, tom yum, gió đêm.</p>
+          <p class="opt-kicker">Nhật · sushi, sashimi</p>
+          <h3>Yen Sushi &amp; Sake Pub</h3>
+          <p>Nhẹ bụng, tinh tế, không gian ấm.</p>
           <ul class="facts">
-            <li><svg class="i"><use href="#i-pin"/></svg>41 Hồng Hà · ~3 phút</li>
+            <li><svg class="i"><use href="#i-pin"/></svg>30 Trường Sơn · ~3 phút</li>
             <li><svg class="i"><use href="#i-clock"/></svg>Mở đến 22:00</li>
           </ul>
           <div class="opt-foot">
-            <a class="mini" data-q="Chill Thái 41 Hồng Hà Tân Bình" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
-            <a class="mini" href="tel:0905098609"><svg class="i"><use href="#i-phone"/></svg>0905 098 609</a>
+            <a class="mini" data-q="Yen Sushi Sake Pub 30 Trường Sơn Tân Bình" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
+            <a class="mini" href="tel:1900066890"><svg class="i"><use href="#i-phone"/></svg>1900 066 890</a>
           </div>
         </label>
         <label class="opt reveal">
-          <input type="radio" name="dinner" value="moc" data-name="Mộc Riêu &amp; Nướng">
+          <span class="badge soft">Kiểu Pháp</span>
+          <input type="radio" name="dinner" value="lemonde" data-name="Le Monde Steak">
           <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
-          <p class="opt-kicker">Món Bắc · cùng đường Lam Sơn</p>
-          <h3>Mộc Riêu &amp; Nướng</h3>
-          <p>Lẩu riêu cua, mẹt đồng quê.</p>
+          <p class="opt-kicker">Bít tết · ấm cúng</p>
+          <h3>Le Monde Steak</h3>
+          <p>Steak kiểu Pháp, bày đẹp, nhẹ nhàng.</p>
           <ul class="facts">
-            <li><svg class="i"><use href="#i-walk"/></svg>9A Lam Sơn · đi bộ được</li>
-            <li><svg class="i"><use href="#i-clock"/></svg>Mở đến 23:00</li>
+            <li><svg class="i"><use href="#i-pin"/></svg>153 Phan Xích Long · ~17 phút</li>
+            <li class="warn"><svg class="i"><use href="#i-alert"/></svg>Gọi hỏi giờ trước nhé</li>
           </ul>
-          <div class="opt-foot">
-            <a class="mini" data-q="Mộc Riêu Nướng 9A Lam Sơn Tân Bình" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
-            <a class="mini" href="tel:0909282096"><svg class="i"><use href="#i-phone"/></svg>0909 282 096</a>
-          </div>
+          <div class="opt-foot"><a class="mini" data-q="Le Monde Steak 153 Phan Xích Long" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a></div>
         </label>
       </div>
     </div>
@@ -639,8 +638,9 @@ section { isolation: isolate; }
   }
 
   var spots = {
-    trustify: { at: [10.8084394, 106.6666957], label: 'Trustify', tone: 'anchor', left: true },
-    chillthai: { at: [10.8131688, 106.6692425], label: 'Chill Thái', tone: 'dinner' },
+    trustify: { at: [10.8084394, 106.6666957], label: 'Trustify', tone: 'anchor', below: true },
+    yen: { at: [10.8090434, 106.6649145], label: 'Yen Sushi', tone: 'dinner', left: true },
+    lemonde: { at: [10.7972139, 106.6918607], label: 'Le Monde', tone: 'dinner' },
     moonlight: { at: [10.8030752, 106.665445], label: 'Moonlight', tone: 'after', left: true },
     giadinh: { at: [10.8101063, 106.6748944], label: 'Gia Định', tone: 'after' },
     airport: { at: [10.8188, 106.6555], label: 'Sân bay', tone: 'airport', left: true }
@@ -659,7 +659,7 @@ section { isolation: isolate; }
     var bounds = [];
     Object.keys(spots).forEach(function (key) {
       var spot = spots[key];
-      var html = '<span class="pin-wrap' + (spot.left ? ' left' : '') + '"><span class="pin tone-' + spot.tone + '"></span><span class="pin-label">' + spot.label + '</span></span>';
+      var html = '<span class="pin-wrap' + (spot.left ? ' left' : '') + (spot.below ? ' below' : '') + '"><span class="pin tone-' + spot.tone + '"></span><span class="pin-label">' + spot.label + '</span></span>';
       if (spot.tone === 'airport' && narrow) {
         return;
       }
