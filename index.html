@@ -73,10 +73,15 @@ a { color: inherit; }
 .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(246, 176, 110, .18), 0 0 16px var(--amber); animation: beacon 2.2s ease-in-out infinite; }
 @keyframes beacon { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
-.hero-body { flex: 1; display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "copy usagi" "cta usagi" "pass usagi"; column-gap: 40px; align-content: center; align-items: start; padding-block: 36px 12px; }
+.hero-body { flex: 1; display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "copy usagi" "cta usagi" "pass usagi" ". faces"; column-gap: 40px; align-content: center; align-items: start; padding-block: 36px 12px; }
 .copy { grid-area: copy; }
 .cta { grid-area: cta; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 .pass { grid-area: pass; }
+.faces { grid-area: faces; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 30px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: 600 var(--fs-sm)/1 var(--sans); color: var(--text);
+  background: rgba(255, 230, 214, .06); border: 1px solid var(--line); transition: background .25s, border-color .25s, transform .2s var(--ease); touch-action: manipulation; }
+.chip:active { transform: scale(.95); }
+.chip[aria-pressed="true"] { background: rgba(249, 195, 207, .16); border-color: var(--rose-soft); }
 .usagi-wrap { grid-area: usagi; position: relative; align-self: stretch; min-height: clamp(380px, 60vh, 600px); }
 .eyebrow { display: inline-flex; gap: 12px; align-items: center; text-transform: uppercase; letter-spacing: .22em; font-size: var(--fs-xs); font-weight: 600; color: var(--rose-soft); margin: 0; }
 .eyebrow::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, var(--rose), transparent); }
@@ -283,7 +288,8 @@ section { isolation: isolate; }
 @keyframes draw { from { transform: scaleY(0); } }
 
 @media (max-width: 900px) {
-  .hero-body { grid-template-columns: 1fr; grid-template-areas: "copy" "usagi" "cta" "pass"; padding-top: 20px; }
+  .hero-body { grid-template-columns: 1fr; grid-template-areas: "copy" "usagi" "faces" "cta" "pass"; padding-top: 20px; }
+  .faces { margin: 0 0 22px; }
   .usagi-wrap { min-height: 0; height: clamp(290px, 40vh, 380px); margin: 4px 0 14px; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
 }
@@ -291,6 +297,8 @@ section { isolation: isolate; }
   .hero { min-height: auto; }
   .usagi-wrap { height: clamp(250px, 34vh, 310px); margin: 0 0 30px; }
   .usagi-hint { bottom: -22px; }
+  .faces { gap: 6px; flex-wrap: nowrap; }
+  .chip { padding: 0 12px; }
   .runway { height: 110px; margin-top: 8px; }
   section { padding-block: 68px; }
   h1 { margin: 14px 0 12px; }
@@ -355,6 +363,14 @@ section { isolation: isolate; }
         <svg class="i" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
       </button>
       <p class="usagi-hint">Chạm má, xoa đầu Usagi thử xem</p>
+    </div>
+
+    <div class="faces" role="group" aria-label="Biểu cảm của Usagi">
+      <button class="chip" type="button" data-expression="normal" aria-pressed="true">Thường</button>
+      <button class="chip" type="button" data-expression="happy" aria-pressed="false">Vui</button>
+      <button class="chip" type="button" data-expression="joy" aria-pressed="false">Híp</button>
+      <button class="chip" type="button" data-expression="surprised" aria-pressed="false">Hả?</button>
+      <button class="chip" type="button" data-expression="pleading" aria-pressed="false">Năn nỉ</button>
     </div>
 
     <div class="cta">
