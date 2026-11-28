@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0b18">
+<title>Tối thứ Hai 30.11</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0b18'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='8' fill='%23f6e6a4'/%3E%3Crect x='10' y='4' width='4' height='12' rx='2' fill='%23f6e6a4'/%3E%3Crect x='18' y='4' width='4' height='12' rx='2' fill='%23f6e6a4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e0b18;
+  --bg-2: #171226;
+  --line: rgba(255, 214, 190, .15);
+  --text: #fbf1e8;
+  --muted: #cfc2d4;
+  --amber: #f6b06e;
+  --amber-soft: #ffd7a8;
+  --rose: #ec8fa3;
+  --rose-soft: #f9c3cf;
+  --plum: #5b2a5e;
+  --warn: #ffcf8a;
+  --on-light: #2a1508;
+  --radius: 24px;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-h2: clamp(36px, 5vw, 56px);
+  --fs-h1: clamp(44px, 5.6vw, 80px);
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, #120d20 45%, #110c1c 75%, var(--bg) 100%) var(--bg);
+  color: var(--text);
+  font: var(--fs-md)/1.65 var(--sans);
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+a { color: inherit; }
+.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+:focus-visible { outline: 2px solid var(--amber-soft); outline-offset: 3px; border-radius: 12px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--amber); color: var(--on-light); padding: 10px 16px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+/* ---------- HERO ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; overflow: hidden;
+  background: radial-gradient(80% 60% at 74% 30%, #2f1a45 0%, #1a1130 45%, var(--bg) 80%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(4, 2, 10, .6) 100%); }
+.hero > .wrap { width: 100%; }
+.stars { position: absolute; inset: 0 0 30% 0; z-index: -3; pointer-events: none; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff3e0; animation: twinkle var(--d, 4s) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .15; } to { opacity: .85; } }
+.bokeh { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.bokeh i { position: absolute; border-radius: 50%; animation: float var(--d, 18s) ease-in-out infinite alternate; }
+@keyframes float { to { transform: translate3d(var(--x, 20px), -46px, 0) scale(1.12); opacity: .55; } }
+.grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.hero-top { padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .03em; color: var(--muted); font-size: var(--fs-sm); }
+.brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(246, 176, 110, .18), 0 0 16px var(--amber); animation: beacon 2.2s ease-in-out infinite; }
+@keyframes beacon { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.hero-body { flex: 1; display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "copy usagi" "cta usagi" "pass usagi"; column-gap: 40px; align-content: center; align-items: start; padding-block: 36px 12px; }
+.copy { grid-area: copy; }
+.cta { grid-area: cta; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.pass { grid-area: pass; }
+.usagi-wrap { grid-area: usagi; position: relative; align-self: stretch; min-height: clamp(380px, 60vh, 600px); }
+.eyebrow { display: inline-flex; gap: 12px; align-items: center; text-transform: uppercase; letter-spacing: .22em; font-size: var(--fs-xs); font-weight: 600; color: var(--rose-soft); margin: 0; }
+.eyebrow::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, var(--rose), transparent); }
+h1 { font-family: var(--display); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 500; font-size: var(--fs-h1); line-height: 1.02; margin: 18px 0 18px; letter-spacing: -.015em; text-wrap: balance; text-shadow: 0 0 60px rgba(246, 176, 110, .18); }
+h1 em { display: block; font-style: italic; font-weight: 400; padding-bottom: .1em;
+  background: linear-gradient(100deg, #ffe6c4 0%, #f6b06e 38%, #ec8fa3 72%, #b97ad0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: var(--fs-lg); color: var(--muted); max-width: 30ch; margin: 0 0 26px; text-wrap: balance; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 var(--fs-md)/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .25s var(--ease), box-shadow .3s var(--ease), background .3s; touch-action: manipulation; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: linear-gradient(135deg, #ffd7a8 0%, #f6b06e 55%, #ec8fa3 100%); color: var(--on-light); box-shadow: 0 12px 34px -10px rgba(246, 150, 110, .75), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.btn-primary:hover { box-shadow: 0 16px 44px -8px rgba(246, 150, 110, .95), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.btn-ghost { background: rgba(255, 230, 214, .06); border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { background: rgba(255, 230, 214, .12); }
+
+/* boarding pass */
+.pass { position: relative; display: grid; grid-template-columns: 1fr 60px; max-width: 480px; border-radius: 22px;
+  background: linear-gradient(150deg, rgba(246, 176, 110, .2) 0%, rgba(91, 42, 94, .3) 42%, rgba(23, 18, 38, .94) 75%), var(--bg-2);
+  border: 1px solid rgba(255, 215, 168, .32);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 220, .12), 0 30px 80px -26px rgba(246, 150, 110, .5), 0 0 120px -40px rgba(185, 122, 208, .6);
+  animation: pass-in 1.2s .5s var(--ease) both, glow 6s 1.7s ease-in-out infinite; }
+@keyframes pass-in { from { opacity: 0; transform: translateY(36px) rotate(-6deg) scale(.96); } }
+@keyframes glow { 50% { box-shadow: inset 0 1px 0 rgba(255, 236, 220, .12), 0 36px 96px -22px rgba(246, 150, 110, .7), 0 0 150px -30px rgba(185, 122, 208, .75); } }
+.pass::before, .pass::after { content: ""; position: absolute; right: 48px; width: 22px; height: 22px; border-radius: 50%; background: #120d20; }
+.pass::before { top: -11px; box-shadow: inset 0 -1px 0 rgba(255, 215, 168, .32); }
+.pass::after { bottom: -11px; box-shadow: inset 0 1px 0 rgba(255, 215, 168, .32); }
+.p-main { padding: 20px 20px 18px 22px; border-right: 1px dashed rgba(255, 215, 168, .4); }
+.p-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.p-code { font-family: var(--display); font-variation-settings: "SOFT" 100, "opsz" 144; font-size: var(--fs-xl); font-weight: 600; line-height: 1; letter-spacing: .02em; }
+.p-code small { display: block; margin-top: 6px; font: 600 var(--fs-xs)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rose-soft); }
+.p-line { position: relative; height: 1px; background: linear-gradient(90deg, var(--amber), var(--rose)); }
+.p-line svg { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; translate: -50% -50%; color: var(--amber-soft); fill: currentColor; stroke: none; filter: drop-shadow(0 0 8px rgba(246, 176, 110, .8)); }
+.p-row { display: flex; gap: 22px; margin-top: 16px; }
+.p-row div { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.p-row b { display: block; margin-top: 4px; font: 600 var(--fs-lg)/1 var(--display); font-variation-settings: "SOFT" 100; color: var(--text); letter-spacing: 0; text-transform: none; font-variant-numeric: lining-nums tabular-nums; }
+.p-stub { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; font-weight: 700; letter-spacing: .3em; font-size: var(--fs-xs); color: var(--rose-soft); }
+
+/* usagi stage */
+#usagi { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; }
+#usagi:active { cursor: grabbing; }
+#usagi canvas { display: block; width: 100%; height: 100%; }
+.usagi-halo { position: absolute; left: 50%; top: 48%; width: min(560px, 110%); aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 170, .26), rgba(236, 143, 163, .12) 48%, transparent 72%); animation: breathe 6s ease-in-out infinite alternate; }
+@keyframes breathe { to { scale: 1.08; opacity: .85; } }
+.bubble { position: absolute; left: 74%; top: 14%; padding: 8px 16px; border-radius: 999px; background: var(--text); color: #3b2626;
+  font: 600 var(--fs-lg)/1 var(--display); font-variation-settings: "SOFT" 100; pointer-events: none;
+  transform: translate(-50%, 8px) scale(.9); opacity: 0; transition: opacity .18s, transform .35s cubic-bezier(.05, .7, .1, 1); }
+.bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.usagi-hint { position: absolute; left: 0; right: 0; bottom: 2px; margin: 0; text-align: center; font-size: var(--fs-xs); color: var(--muted); pointer-events: none; }
+.sound { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 230, 214, .06); border: 1px solid var(--line); color: var(--text); }
+.sound[aria-pressed="false"] .wave { display: none; }
+.sound[aria-pressed="true"] .mute { display: none; }
+#sparks { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.spark { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; animation: spark-pop .95s cubic-bezier(.05, .7, .1, 1) forwards; }
+.spark svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(255, 220, 160, .75)); }
+@keyframes spark-pop {
+  0% { transform: translate(var(--x), var(--y)) scale(.2) rotate(0deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(1) rotate(var(--r)); opacity: 0; }
+}
+
+/* runway */
+.runway { position: relative; height: clamp(130px, 17vw, 210px); margin-top: auto; pointer-events: none; }
+.runway svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.approach circle { animation: rabbit 1.4s linear infinite; }
+@keyframes rabbit { 0%, 70%, 100% { opacity: .15; } 8% { opacity: 1; } }
+.edge circle { animation: twinkle 2.4s ease-in-out infinite alternate; }
+.plane { animation: land 16s linear infinite; }
+@keyframes land {
+  0% { transform: translate(1260px, -40px) scale(.55); opacity: 0; }
+  6% { opacity: 1; }
+  70% { transform: translate(380px, 120px) scale(1); opacity: 1; }
+  82% { transform: translate(180px, 150px) scale(1.05); opacity: 0; }
+  100% { transform: translate(180px, 150px) scale(1.05); opacity: 0; }
+}
+.strobe { animation: strobe 1.6s steps(1) infinite; }
+@keyframes strobe { 0%, 100% { opacity: 0; } 6% { opacity: 1; } 12% { opacity: 0; } }
+.nav-red { animation: beacon 1.2s ease-in-out infinite; }
+
+/* ---------- SECTIONS ---------- */
+section { position: relative; padding-block: 88px; }
+.s-head { max-width: 680px; margin-bottom: 34px; }
+.kicker { font-size: var(--fs-xs); letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--rose-soft); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.kicker .i { width: 16px; height: 16px; }
+h2 { font-family: var(--display); font-variation-settings: "SOFT" 100, "opsz" 144; font-size: var(--fs-h2); line-height: 1.06; margin: 0; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+h2 em { font-style: italic; font-weight: 400; color: var(--rose-soft); }
+.s-sub { color: var(--muted); margin: 14px 0 0; max-width: 46ch; text-wrap: balance; }
+section::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--glow, none);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+section { isolation: isolate; }
+#lich-trinh { --glow: radial-gradient(55% 45% at 0% 25%, rgba(91, 42, 94, .3), transparent 70%); }
+#an-toi { --glow: radial-gradient(55% 45% at 100% 0%, rgba(246, 176, 110, .1), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(91, 42, 94, .24), transparent 70%); }
+#sau-do { overflow: hidden; --glow: radial-gradient(70% 55% at 90% 10%, rgba(91, 42, 94, .45), transparent 70%), radial-gradient(50% 40% at 0% 80%, rgba(236, 143, 163, .14), transparent 70%); }
+#ban-do { --glow: radial-gradient(50% 40% at 0% 30%, rgba(246, 176, 110, .08), transparent 70%), radial-gradient(45% 40% at 100% 90%, rgba(91, 42, 94, .26), transparent 70%); }
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 10px; max-width: 560px; }
+.timeline::before { content: ""; position: absolute; left: 86px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(180deg, var(--amber), var(--rose) 55%, rgba(91, 42, 94, .8)); }
+.step { display: grid; grid-template-columns: 70px 34px 1fr; align-items: center; gap: 0 14px; min-height: 48px; }
+.step time { text-align: right; font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: var(--fs-lg); font-variant-numeric: lining-nums tabular-nums; color: var(--rose-soft); }
+.node { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1b1330; border: 1px solid rgba(246, 176, 110, .7); color: var(--amber); position: relative; z-index: 1; box-shadow: 0 0 0 5px rgba(246, 176, 110, .08), 0 0 22px rgba(246, 176, 110, .45); }
+.node .i { width: 16px; height: 16px; }
+.step.sky .node { border-color: var(--rose); color: var(--rose-soft); box-shadow: 0 0 0 5px rgba(236, 143, 163, .1), 0 0 26px rgba(236, 143, 163, .6); animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(236, 143, 163, .06), 0 0 34px rgba(236, 143, 163, .85); } }
+.step h3 { margin: 0; font-size: var(--fs-md); font-weight: 600; }
+.step.sky h3 { color: var(--rose-soft); }
+.step h3 a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.step h3 a::after { content: ""; width: 7px; height: 7px; border: solid var(--rose-soft); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .7; transition: transform .25s var(--ease); }
+.step h3 a:hover::after { transform: translateX(3px) rotate(45deg); }
+
+/* option cards */
+.grid { display: grid; gap: 18px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.opt { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); background: linear-gradient(165deg, rgba(255, 230, 214, .07), rgba(255, 230, 214, .02)), #160f25; border: 1px solid var(--line); padding: 24px; cursor: pointer; transition: transform .35s var(--ease), border-color .35s, background .35s, box-shadow .35s; }
+@media (hover: hover) { .opt:hover { transform: translateY(-3px); border-color: rgba(255, 214, 170, .3); } }
+.opt:active { transform: scale(.985); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:has(input:checked) { border-color: rgba(246, 176, 110, .75); background: linear-gradient(165deg, rgba(246, 176, 110, .16), rgba(91, 42, 94, .2) 60%, rgba(255, 230, 214, .02)), #160f25; box-shadow: 0 26px 70px -30px rgba(246, 150, 110, .7); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--amber-soft); outline-offset: 3px; }
+.opt:has(.badge) { padding-top: 32px; }
+.pick { position: absolute; top: 20px; right: 20px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255, 214, 190, .35); display: grid; place-items: center; color: transparent; transition: .25s; }
+.opt:has(.badge) .pick { top: 28px; }
+.pick .i { width: 14px; height: 14px; stroke-width: 3; }
+.opt:has(input:checked) .pick { background: var(--amber); border-color: var(--amber); color: var(--on-light); box-shadow: 0 0 16px rgba(246, 176, 110, .6); animation: pop .45s var(--ease); }
+@keyframes pop { 50% { transform: scale(1.3); } }
+.opt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 230, 205, .2) 50%, transparent 70%) 120% 0 / 250% 100% no-repeat; }
+.opt:has(input:checked)::after { animation: sweep 1.1s var(--ease); }
+@keyframes sweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 0; background-position: -60% 0; } }
+.opt-kicker { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rose-soft); margin: 0 0 8px; padding-right: 36px; }
+.opt h3 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: var(--fs-xl); font-weight: 600; line-height: 1.15; margin: 0 0 8px; padding-right: 36px; }
+.opt > p { margin: 0 0 14px; color: var(--muted); text-wrap: pretty; }
+.facts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 6px; font-size: var(--fs-sm); }
+.facts li { display: flex; gap: 10px; align-items: flex-start; }
+.facts .i { width: 16px; height: 16px; margin-top: 3px; color: var(--rose); }
+.facts .warn, .facts .warn .i { color: var(--warn); }
+.badge { position: absolute; top: -12px; left: 22px; padding: 5px 13px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #ffdcb0, #f6b06e); color: var(--on-light); box-shadow: 0 8px 22px -8px rgba(246, 176, 110, .9); }
+.badge.rose { background: linear-gradient(135deg, #fcd0d9, #ec8fa3); box-shadow: 0 8px 22px -8px rgba(236, 143, 163, .9); }
+.badge.soft { background: #2c1f40; color: var(--text); box-shadow: none; border: 1px solid var(--line); }
+.opt-foot { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.mini { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 600; text-decoration: none; background: rgba(255, 230, 214, .07); border: 1px solid var(--line); transition: background .25s, border-color .25s; }
+.mini:hover { background: rgba(255, 230, 214, .14); border-color: rgba(255, 214, 170, .35); }
+.mini .i { width: 16px; height: 16px; }
+.sky-lights { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sky-lights i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff4e4; box-shadow: 0 0 14px 4px rgba(255, 220, 180, .55); animation: drift 22s linear infinite; }
+@keyframes drift { from { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { transform: translate(-70vw, 18vh); opacity: 0; } }
+
+/* map */
+.map-shell { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 34px 90px -34px rgba(91, 42, 94, .9); }
+#map { height: clamp(360px, 55vw, 520px); background: #150f22; }
+.leaflet-tile-pane { filter: sepia(.35) hue-rotate(205deg) saturate(1.3) brightness(.62) contrast(1.12); }
+.legend { display: flex; gap: 10px 20px; flex-wrap: wrap; margin-top: 16px; font-size: var(--fs-sm); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; }
+.lg-anchor { background: var(--plum); border: 2px solid #fff4ea; box-shadow: 0 0 0 3px rgba(246, 176, 110, .4); }
+.lg-dinner { background: var(--rose); }
+.lg-after { background: var(--amber); }
+.map-fallback { padding: 40px 24px; text-align: center; color: var(--muted); }
+.leaflet-container { font-family: var(--sans); }
+.pin-wrap { position: relative; display: block; width: 16px; height: 16px; }
+.pin { display: block; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff4ea; }
+.pin.small { width: 12px; height: 12px; margin: 2px; border-width: 2px; }
+.pin.tone-anchor { background: var(--plum); box-shadow: 0 0 0 6px rgba(246, 176, 110, .3), 0 0 26px var(--amber); animation: ping 2.2s ease-out infinite; }
+.pin.tone-dinner { background: var(--rose); box-shadow: 0 0 16px var(--rose); }
+.pin.tone-after { background: var(--amber); box-shadow: 0 0 16px var(--amber); }
+.pin.tone-airport { background: #e9e4f2; box-shadow: 0 0 16px rgba(233, 228, 242, .8); }
+@keyframes ping { 70% { box-shadow: 0 0 0 18px rgba(246, 176, 110, 0), 0 0 26px var(--amber); } }
+.pin-label { position: absolute; top: 50%; left: 24px; transform: translateY(-50%); white-space: nowrap; font: 600 var(--fs-xs)/1 var(--sans); color: var(--text); background: rgba(14, 11, 24, .88); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 214, 190, .25); }
+.pin-wrap.left .pin-label { left: auto; right: 24px; }
+.leaflet-control-attribution { background: rgba(14, 11, 24, .75) !important; color: var(--muted) !important; font-size: var(--fs-xs) !important; max-width: 72%; white-space: normal; line-height: 1.4; }
+.leaflet-control-attribution a { color: var(--rose-soft) !important; }
+.leaflet-bar a { background: #1e1630 !important; color: var(--text) !important; border-color: var(--line) !important; width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: var(--fs-lg) !important; }
+
+/* final */
+#chot { overflow: hidden; --glow: radial-gradient(60% 55% at 50% 100%, rgba(91, 42, 94, .3), transparent 70%); }
+.halo { position: absolute; left: 50%; top: 50%; width: min(760px, 130vw); aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%; opacity: .6;
+  background: radial-gradient(closest-side, rgba(255, 214, 170, .24), rgba(236, 143, 163, .12) 45%, transparent 72%); transition: opacity 1.2s var(--ease), scale 1.2s var(--ease); }
+#chot.lit .halo { opacity: 1; scale: 1.12; }
+#chot.burst .halo { opacity: 1; scale: 1.4; transition-duration: .4s; }
+.final { max-width: 560px; margin: 0 auto; text-align: center; border-radius: var(--radius); padding: 42px 24px 36px; border: 1px solid rgba(255, 215, 168, .45);
+  background: linear-gradient(160deg, rgba(246, 176, 110, .2), rgba(91, 42, 94, .34) 60%), var(--bg-2); box-shadow: 0 30px 80px -40px rgba(246, 150, 110, .6); transition: box-shadow .6s, border-color .6s; }
+#chot.burst .final { border-color: rgba(255, 215, 168, .85); box-shadow: 0 0 0 1px rgba(255, 215, 168, .4), 0 30px 120px -20px rgba(246, 150, 110, .9); }
+.choice { margin: 14px 0 26px; color: var(--muted); display: grid; gap: 2px; }
+.choice b { color: var(--text); font-weight: 600; }
+.final .btn { position: relative; min-height: 56px; padding: 0 32px; }
+.copied { display: block; margin-top: 12px; font-size: var(--fs-sm); color: var(--text); }
+.copied:empty { display: none; }
+.farewell { margin: 32px 0 0; text-align: center; font-family: var(--display); font-variation-settings: "SOFT" 100; font-style: italic; font-size: var(--fs-lg); color: var(--rose-soft); text-shadow: 0 0 24px rgba(246, 176, 110, .35); }
+.burst-dot { position: absolute; left: 50%; top: 50%; width: var(--s, 8px); height: var(--s, 8px); border-radius: 50%; pointer-events: none; background: var(--c, var(--amber-soft)); box-shadow: 0 0 14px var(--c, var(--amber)); animation: burst 1.2s var(--ease) forwards; }
+.burst-dot.star { border-radius: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+@keyframes burst { from { transform: translate(-50%, -50%) rotate(0); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(180deg) scale(.35); opacity: 0; } }
+
+/* motion */
+.copy > *, .cta { animation: enter 1s var(--ease) both; }
+.copy h1 { animation-delay: .15s; }
+.copy .lead { animation-delay: .5s; }
+.cta { animation-delay: .7s; }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+/* Visible by default: a full-page screenshot (to send in Messenger) must never capture blank sections. */
+.reveal.in { animation: rise .9s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.timeline.in::before { transform-origin: top; animation: draw 1.6s var(--ease) both; }
+@keyframes draw { from { transform: scaleY(0); } }
+
+@media (max-width: 900px) {
+  .hero-body { grid-template-columns: 1fr; grid-template-areas: "copy" "usagi" "cta" "pass"; padding-top: 20px; }
+  .usagi-wrap { min-height: 0; height: clamp(290px, 40vh, 380px); margin: 4px 0 14px; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero { min-height: auto; }
+  .usagi-wrap { height: clamp(250px, 34vh, 310px); margin: 0 0 30px; }
+  .usagi-hint { bottom: -22px; }
+  .runway { height: 110px; margin-top: 8px; }
+  section { padding-block: 68px; }
+  h1 { margin: 14px 0 12px; }
+  .lead { margin-bottom: 4px; }
+  .cta { gap: 8px; margin-bottom: 24px; }
+  .cta .btn { flex: 1; padding: 0 14px; font-size: var(--fs-sm); min-height: 48px; }
+  .timeline::before { left: 70px; }
+  .step { grid-template-columns: 54px 34px 1fr; gap: 0 10px; }
+  .p-main { padding: 18px 14px 16px 18px; }
+  .pass { grid-template-columns: 1fr 50px; }
+  .pass::before, .pass::after { right: 39px; }
+  .opt { padding: 22px 18px; }
+  .opt:has(.badge) { padding-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .plane { display: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v6M7 12l3-4 4 1 3 3M10 8l-2 5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></symbol>
+</svg>
+
+<a class="skip" href="#lich-trinh">Bỏ qua, xem lịch trình</a>
+<div id="sparks" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="stars" data-count="46" aria-hidden="true"></div>
+  <div class="bokeh" data-count="16" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap hero-top">
+    <span class="brand"><span class="dot"></span>Tân Bình · Sài Gòn</span>
+  </div>
+
+  <div class="wrap hero-body">
+    <div class="copy">
+      <p class="eyebrow">Thứ Hai · 30.11</p>
+      <h1>Tối thứ Hai,<em>ngắm máy bay đêm</em></h1>
+      <p class="lead">Ăn tối gần Trustify, rồi lên cao hóng gió.</p>
+    </div>
+
+    <div class="usagi-wrap">
+      <div class="usagi-halo" aria-hidden="true"></div>
+      <div id="usagi" aria-hidden="true"></div>
+      <div class="bubble" id="bubble" aria-hidden="true">Yaha!</div>
+      <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Bật hoặc tắt tiếng Usagi">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+      <p class="usagi-hint">Chạm má, xoa đầu Usagi thử xem</p>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#an-toi"><svg class="i"><use href="#i-food"/></svg>Chọn quán</a>
+      <a class="btn btn-ghost" href="#lich-trinh"><svg class="i"><use href="#i-clock"/></svg>Lịch trình</a>
+    </div>
+
+    <article class="pass" aria-label="Vé lên máy bay">
+      <div class="p-main">
+        <div class="p-route">
+          <span class="p-code">TRU<small>Trustify</small></span>
+          <span class="p-line"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg></span>
+          <span class="p-code">SGN<small>Tân Sơn Nhất</small></span>
+        </div>
+        <div class="p-row">
+          <div>Gặp<b>19:30</b></div>
+          <div>Cổng<b>40/4 Lam Sơn</b></div>
+        </div>
+      </div>
+      <div class="p-stub" aria-hidden="true">Ghế · Usagi</div>
+    </article>
+  </div>
+
+  <div class="runway" aria-hidden="true">
+    <svg viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a38"/><stop offset="1" stop-color="#0e0b18"/></linearGradient>
+        <linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d40"/><stop offset="1" stop-color="#140f22"/></linearGradient>
+        <radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff4e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+        <pattern id="win" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="4" fill="#ffcf96"/></pattern>
+      </defs>
+      <path d="M0 120h60v-26h40v14h36v-40h30v52h50v-22h34v22h44v-34h28v34h60v-18h40v18h52v-44h30v44h46v-26h40v26h38v-36h22v-30h10v30h22v36h48v-20h40v20h44v-40h30v40h54v-24h40v24h50v-30h36v30h66v-18h44v18H1200v24H0Z" fill="url(#city)"/>
+      <path d="M136 120V68h30v52Z M500 120V76h30v44Z M940 120V80h36v40Z" fill="url(#win)" opacity=".35"/>
+      <path d="M0 144h1200v66H0Z" fill="url(#rw)"/>
+      <path d="M120 210 470 146h260l350 64Z" fill="#1c1530"/>
+      <path d="M600 150v60" stroke="#fff1e0" stroke-width="3" stroke-dasharray="10 12" opacity=".55"/>
+      <g class="edge" fill="#ffc98a">
+        <circle cx="476" cy="148" r="2"/><circle cx="430" cy="156" r="2.4"/><circle cx="376" cy="166" r="2.8"/><circle cx="310" cy="178" r="3.2"/><circle cx="230" cy="193" r="3.6"/><circle cx="150" cy="207" r="4"/>
+        <circle cx="724" cy="148" r="2"/><circle cx="770" cy="156" r="2.4"/><circle cx="824" cy="166" r="2.8"/><circle cx="890" cy="178" r="3.2"/><circle cx="970" cy="193" r="3.6"/><circle cx="1050" cy="207" r="4"/>
+      </g>
+      <g class="approach" fill="#fff6e8">
+        <circle cx="600" cy="140" r="2.4" style="animation-delay:0s"/><circle cx="600" cy="133" r="2" style="animation-delay:.12s"/><circle cx="600" cy="127" r="1.8" style="animation-delay:.24s"/><circle cx="600" cy="122" r="1.6" style="animation-delay:.36s"/><circle cx="600" cy="118" r="1.4" style="animation-delay:.48s"/>
+      </g>
+      <g class="plane">
+        <ellipse cx="0" cy="0" rx="90" ry="10" fill="url(#beam)" transform="translate(-14 4) rotate(12)"/>
+        <path d="M-30 0c0-4 6-6 14-6h36c8 0 14 3 16 6-2 3-8 6-16 6h-36c-8 0-14-2-14-6Z" fill="#3b2f52"/>
+        <path d="M-2-4 8-22h8L12-4ZM-2 4 8 22h8L12 4Z" fill="#33284a"/>
+        <path d="M24-5l8-12h6l-4 12Z" fill="#33284a"/>
+        <circle cx="-30" cy="0" r="2.6" fill="#fff6e8"/>
+        <circle cx="12" cy="-20" r="2" fill="#ff7a8e" class="nav-red"/>
+        <circle cx="12" cy="20" r="2" fill="#7affb0" class="nav-red"/>
+        <circle cx="34" cy="-16" r="2.2" fill="#ffffff" class="strobe"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main id="main">
+  <section id="lich-trinh">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <p class="kicker"><svg class="i"><use href="#i-clock"/></svg>Lịch trình</p>
+        <h2>Một tối, <em>bốn chặng</em></h2>
+      </div>
+      <ol class="timeline">
+        <li class="step reveal"><time>19:30</time><span class="node"><svg class="i"><use href="#i-spark"/></svg></span><h3>Gặp ở Trustify</h3></li>
+        <li class="step reveal"><time>19:45</time><span class="node"><svg class="i"><use href="#i-food"/></svg></span><h3><a href="#an-toi">Ăn tối</a></h3></li>
+        <li class="step sky reveal"><time>21:00</time><span class="node"><svg class="i"><use href="#i-plane"/></svg></span><h3><a href="#sau-do">Ngắm máy bay</a></h3></li>
+        <li class="step reveal"><time>22:30</time><span class="node"><svg class="i"><use href="#i-home"/></svg></span><h3>Về sớm, mai còn đi làm</h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="an-toi">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <p class="kicker"><svg class="i"><use href="#i-food"/></svg>Ăn tối</p>
+        <h2>Ăn gì <em>gần đây?</em></h2>
+        <p class="s-sub">Đều cách Trustify vài phút.</p>
+      </div>
+      <div class="grid grid-2" role="radiogroup" aria-label="Chọn quán ăn tối">
+        <label class="opt reveal">
+          <span class="badge">Có sân thượng</span>
+          <input type="radio" name="dinner" value="chillthai" checked data-name="Chill Thái">
+          <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
+          <p class="opt-kicker">Món Thái · chua cay</p>
+          <h3>Chill Thái</h3>
+          <p>Pad Thái, tom yum, gió đêm.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#i-pin"/></svg>41 Hồng Hà · ~3 phút</li>
+            <li><svg class="i"><use href="#i-clock"/></svg>Mở đến 22:00</li>
+          </ul>
+          <div class="opt-foot">
+            <a class="mini" data-q="Chill Thái 41 Hồng Hà Tân Bình" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
+            <a class="mini" href="tel:0905098609"><svg class="i"><use href="#i-phone"/></svg>0905 098 609</a>
+          </div>
+        </label>
+        <label class="opt reveal">
+          <input type="radio" name="dinner" value="moc" data-name="Mộc Riêu &amp; Nướng">
+          <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
+          <p class="opt-kicker">Món Bắc · cùng đường Lam Sơn</p>
+          <h3>Mộc Riêu &amp; Nướng</h3>
+          <p>Lẩu riêu cua, mẹt đồng quê.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#i-walk"/></svg>9A Lam Sơn · đi bộ được</li>
+            <li><svg class="i"><use href="#i-clock"/></svg>Mở đến 23:00</li>
+          </ul>
+          <div class="opt-foot">
+            <a class="mini" data-q="Mộc Riêu Nướng 9A Lam Sơn Tân Bình" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
+            <a class="mini" href="tel:0909282096"><svg class="i"><use href="#i-phone"/></svg>0909 282 096</a>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section id="sau-do">
+    <div class="sky-lights" aria-hidden="true">
+      <i style="left:100%;top:18%;animation-delay:-4s"></i>
+      <i style="left:100%;top:46%;animation-delay:-13s"></i>
+    </div>
+    <div class="wrap">
+      <div class="s-head reveal">
+        <p class="kicker"><svg class="i"><use href="#i-moon"/></svg>Sau 21:00</p>
+        <h2>Sau đó <em>đi đâu?</em></h2>
+        <p class="s-sub">Hai chỗ ngắm máy bay, một chỗ dạo.</p>
+      </div>
+      <div class="grid grid-3" role="radiogroup" aria-label="Chọn chỗ sau bữa tối">
+        <label class="opt reveal">
+          <span class="badge">Gần nhất</span>
+          <input type="radio" name="after" value="moonlight" checked data-name="Moonlight Coffee">
+          <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
+          <p class="opt-kicker">Sân thượng tầng 11</p>
+          <h3>Moonlight Coffee</h3>
+          <p>Nhìn sân đỗ, máy bay lăn bánh.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#i-pin"/></svg>60A Trường Sơn · ~8 phút</li>
+            <li class="warn"><svg class="i"><use href="#i-alert"/></svg>Gọi hỏi giờ trước nhé</li>
+          </ul>
+          <div class="opt-foot">
+            <a class="mini" data-q="Moonlight Coffee Lounge 60A Trường Sơn" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a>
+            <a class="mini" href="tel:02835472555"><svg class="i"><use href="#i-phone"/></svg>028 3547 2555</a>
+          </div>
+        </label>
+        <label class="opt reveal">
+          <span class="badge rose">Sát đường băng</span>
+          <input type="radio" name="after" value="helihub" data-name="Heli Hub Rooftop">
+          <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
+          <p class="opt-kicker">Rooftop · đèn neon</p>
+          <h3>Heli Hub Rooftop</h3>
+          <p>Máy bay hạ cánh khoảng 15 phút một chuyến.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#i-clock"/></svg>Mở đến 00:00</li>
+          </ul>
+          <div class="opt-foot"><a class="mini" data-q="Heli Hub Rooftop" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a></div>
+        </label>
+        <label class="opt reveal">
+          <span class="badge soft">Muốn đi bộ</span>
+          <input type="radio" name="after" value="giadinh" data-name="Công viên Gia Định">
+          <span class="pick"><svg class="i"><use href="#i-check"/></svg></span>
+          <p class="opt-kicker">Dạo hồ · yên tĩnh</p>
+          <h3>Công viên Gia Định</h3>
+          <p>Một vòng hồ dưới đèn, gió đêm.</p>
+          <ul class="facts">
+            <li><svg class="i"><use href="#i-pin"/></svg>Hoàng Minh Giám · ~6 phút</li>
+            <li class="warn"><svg class="i"><use href="#i-alert"/></svg>Vào trước 21:30 nhé</li>
+          </ul>
+          <div class="opt-foot"><a class="mini" data-q="Công viên Gia Định Hoàng Minh Giám" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Chỉ đường</a></div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section id="ban-do">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <p class="kicker"><svg class="i"><use href="#i-pin"/></svg>Bản đồ</p>
+        <h2>Mọi thứ <em>quanh Trustify</em></h2>
+      </div>
+      <div class="map-shell reveal"><div id="map" role="region" aria-label="Bản đồ các địa điểm"></div></div>
+      <div class="legend">
+        <span><i class="lg-anchor"></i>Trustify</span>
+        <span><i class="lg-dinner"></i>Ăn tối</span>
+        <span><i class="lg-after"></i>Sau đó</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="chot">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="final reveal">
+        <h2>Chọn xong <em>chưa?</em></h2>
+        <p class="choice" id="choice"></p>
+        <button type="button" class="btn btn-primary" id="copy"><svg class="i"><use href="#i-copy"/></svg><span id="copy-label">Gửi lựa chọn</span></button>
+        <span class="copied" id="copied" role="status"></span>
+      </div>
+      <p class="farewell reveal">Gặp Nhã tối thứ Hai nhé.</p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.stars').forEach(function (layer) {
+    for (var s = 0; s < Number(layer.dataset.count); s++) {
+      var star = document.createElement('i');
+      star.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;--d:' + (2 + Math.random() * 4).toFixed(1) + 's;animation-delay:' + (-Math.random() * 6).toFixed(1) + 's;opacity:.5';
+      layer.appendChild(star);
+    }
+  });
+  var tones = ['255, 206, 150', '246, 176, 110', '236, 143, 163', '249, 195, 207', '185, 122, 208'];
+  document.querySelectorAll('.bokeh').forEach(function (bokeh) {
+    for (var b = 0; b < Number(bokeh.dataset.count); b++) {
+      var orb = document.createElement('i');
+      var size = 14 + Math.round(Math.random() * Math.random() * 140);
+      var tone = tones[b % tones.length];
+      var alpha = (.1 + Math.random() * .26).toFixed(2);
+      orb.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (6 + Math.random() * 70) + '%;width:' + size + 'px;height:' + size + 'px;'
+        + 'background:radial-gradient(circle, rgba(' + tone + ',' + alpha + ') 0%, rgba(' + tone + ',' + (alpha / 3).toFixed(2) + ') 45%, rgba(' + tone + ',0) 70%);'
+        + '--d:' + (14 + Math.random() * 16).toFixed(1) + 's;--x:' + Math.round(-30 + Math.random() * 60) + 'px;animation-delay:' + (-Math.random() * 20).toFixed(1) + 's';
+      bokeh.appendChild(orb);
+    }
+  });
+
+  document.querySelectorAll('[data-q]').forEach(function (a) {
+    a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.dataset.q);
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  document.querySelectorAll('.opt a[href^="tel:"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px 12% 0px' });
+    document.querySelectorAll('.reveal, .timeline').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        io.observe(el);
+      }
+    });
+  }
+
+  var chot = document.getElementById('chot');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      chot.classList.toggle('lit', entries[0].isIntersecting);
+    }, { threshold: .35 }).observe(chot);
+  }
+
+  var spots = {
+    trustify: { at: [10.8084394, 106.6666957], label: 'Trustify', tone: 'anchor', left: true },
+    chillthai: { at: [10.8131688, 106.6692425], label: 'Chill Thái', tone: 'dinner' },
+    moonlight: { at: [10.8030752, 106.665445], label: 'Moonlight', tone: 'after', left: true },
+    giadinh: { at: [10.8101063, 106.6748944], label: 'Gia Định', tone: 'after' },
+    airport: { at: [10.8188, 106.6555], label: 'Sân bay', tone: 'airport', left: true }
+  };
+  var map = null;
+  var routeLine = null;
+  if (window.L) {
+    var narrow = window.innerWidth < 600;
+    map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: !narrow });
+    var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    L.tileLayer(esri + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: 'Esri, HERE, Garmin &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    L.tileLayer(esri + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+    var bounds = [];
+    Object.keys(spots).forEach(function (key) {
+      var spot = spots[key];
+      var html = '<span class="pin-wrap' + (spot.left ? ' left' : '') + '"><span class="pin tone-' + spot.tone + '"></span><span class="pin-label">' + spot.label + '</span></span>';
+      if (spot.tone === 'airport' && narrow) {
+        return;
+      }
+      L.marker(spot.at, { icon: L.divIcon({ className: '', iconSize: [16, 16], iconAnchor: [8, 8], html: html }), keyboard: false, zIndexOffset: spot.tone === 'anchor' ? 1000 : 0 }).addTo(map);
+      bounds.push(spot.at);
+    });
+    map.fitBounds(bounds, { paddingTopLeft: narrow ? [70, 36] : [110, 44], paddingBottomRight: narrow ? [80, 36] : [160, 44], maxZoom: 15 });
+  } else {
+    document.getElementById('map').innerHTML = '<p class="map-fallback">Không tải được bản đồ (cần mạng). Dùng nút "Chỉ đường" ở từng thẻ.</p>';
+  }
+
+  function drawRoute(dinnerKey, afterKey) {
+    if (!map) {
+      return;
+    }
+    if (routeLine) {
+      map.removeLayer(routeLine);
+    }
+    var path = [spots.trustify.at];
+    [dinnerKey, afterKey].forEach(function (key) {
+      if (spots[key]) {
+        path.push(spots[key].at);
+      }
+    });
+    routeLine = L.polyline(path, { color: '#f6b06e', weight: 4, opacity: .9, dashArray: '2 10', lineCap: 'round' }).addTo(map);
+  }
+
+  var choice = document.getElementById('choice');
+  function picked() {
+    return {
+      dinner: document.querySelector('input[name="dinner"]:checked'),
+      afterPick: document.querySelector('input[name="after"]:checked')
+    };
+  }
+  function renderChoice() {
+    var p = picked();
+    choice.innerHTML = '<span>Ăn tối: <b>' + p.dinner.dataset.name + '</b></span><span>Sau đó: <b>' + p.afterPick.dataset.name + '</b></span>';
+    drawRoute(p.dinner.value, p.afterPick.value);
+  }
+  document.querySelectorAll('input[name="dinner"], input[name="after"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      renderChoice();
+      if (window.usagiCheer) {
+        window.usagiCheer();
+      }
+    });
+  });
+  renderChoice();
+
+  var copiedNote = document.getElementById('copied');
+  var copyButton = document.getElementById('copy');
+  var burstColors = ['#ffd7a8', '#f9c3cf', '#fff4e8', '#f6b06e', '#d9b3ef'];
+  function celebrate() {
+    if (navigator.vibrate) {
+      navigator.vibrate([15, 40, 25]);
+    }
+    if (reduceMotion) {
+      return;
+    }
+    chot.classList.add('burst');
+    setTimeout(function () { chot.classList.remove('burst'); }, 1800);
+    for (var s = 0; s < 36; s++) {
+      var dot = document.createElement('i');
+      var angle = Math.random() * Math.PI * 2;
+      var reach = 140 + Math.random() * 120;
+      var isStar = s % 3 === 0;
+      dot.className = isStar ? 'burst-dot star' : 'burst-dot';
+      dot.style.setProperty('--dx', Math.round(Math.cos(angle) * reach) + 'px');
+      dot.style.setProperty('--dy', Math.round(Math.sin(angle) * reach) + 'px');
+      dot.style.setProperty('--c', burstColors[s % burstColors.length]);
+      dot.style.setProperty('--s', (isStar ? 14 + Math.round(Math.random() * 4) : 8 + Math.round(Math.random() * 4)) + 'px');
+      dot.style.animationDuration = (1.3 + Math.random() * .6).toFixed(2) + 's';
+      dot.addEventListener('animationend', function () { this.remove(); });
+      copyButton.appendChild(dot);
+    }
+  }
+  function finish(ok, label, note) {
+    copiedNote.textContent = note;
+    if (!ok) {
+      return;
+    }
+    document.getElementById('copy-label').textContent = label;
+    celebrate();
+  }
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true, 'Đã chép', 'Dán vào Messenger là xong'); },
+        function () { finish(false, '', 'Chưa chép được, chụp màn hình gửi cũng được'); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    finish(ok, 'Đã chép', ok ? 'Dán vào Messenger là xong' : 'Chưa chép được, chụp màn hình gửi cũng được');
+  }
+  copyButton.addEventListener('click', function () {
+    var p = picked();
+    var text = 'Nhã chọn nè:\n· Ăn tối: ' + p.dinner.dataset.name + '\n· Sau đó: ' + p.afterPick.dataset.name;
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ text: text }).then(
+        function () { finish(true, 'Đã gửi', ''); },
+        function (err) {
+          if (err && err.name === 'AbortError') {
+            return;
+          }
+          copyToClipboard(text);
+        });
+      return;
+    }
+    copyToClipboard(text);
+  });
+})();
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const BABY = params.get('baby') !== '0';
+const SKIP_ENTRANCE = params.get('entrance') === '0';
+const TIME_SCALE = 1 / (Number(params.get('slow')) || 1);
+
+const stage = document.getElementById('usagi');
+const bubble = document.getElementById('bubble');
+const sparkLayer = document.getElementById('sparks');
+const soundButton = document.getElementById('sound');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+} catch (err) {
+  console.warn('[3d] fallback: no webgl', err);
+  document.body.insertAdjacentHTML('beforeend', '<div class="fallback">Máy này chưa mở được 3D</div>');
+  throw err;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 3));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x3a2a4a, 1.1));
+const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
+key.position.set(3, 4, 5);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xc9a0ff, 2.6);
+rim.position.set(-4, 2.5, -3.5);
+scene.add(rim);
+const rimWarm = new THREE.DirectionalLight(0xffb48a, 1.6);
+rimWarm.position.set(4, 1, -3);
+scene.add(rimWarm);
+
+const vinyl = (color) => new THREE.MeshPhysicalMaterial({
+  color, roughness: 0.52, sheen: 0.6, sheenColor: 0xffffff, sheenRoughness: 0.5, clearcoat: 0.18, clearcoatRoughness: 0.4,
+});
+const furMat = vinyl(0xf6e6a4);
+const pinkMat = vinyl(0xf4a9bd);
+const cheekMat = new THREE.MeshPhysicalMaterial({ color: 0xf6a7bd, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35 });
+const cheekLineMat = new THREE.MeshPhysicalMaterial({ color: 0x4a2a2a, roughness: 0.3, clearcoat: 0.5 });
+const cavityMat = new THREE.MeshPhysicalMaterial({ color: 0x5a1c28, roughness: 0.95 });
+const tongueMat = new THREE.MeshPhysicalMaterial({ color: 0xf2879f, roughness: 0.35, clearcoat: 0.6 });
+const inkMat = new THREE.MeshPhysicalMaterial({ color: 0x3b2626, roughness: 0.28, clearcoat: 0.6 });
+const sparkleMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const waterMat = new THREE.MeshPhysicalMaterial({ color: 0xa8dcff, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.92 });
+
+const unitSphere = new THREE.SphereGeometry(1, 64, 48);
+const HIT_LAYER = 1;
+const hitSphere = new THREE.SphereGeometry(1, 16, 12);
+function addHitProxy(parent, sx, sy, sz, geometry = hitSphere) {
+  const proxy = new THREE.Mesh(geometry);
+  proxy.scale.set(sx, sy, sz);
+  proxy.layers.set(HIT_LAYER);
+  parent.add(proxy);
+  return proxy;
+}
+const ellipsoid = (mat, sx, sy, sz) => {
+  const mesh = new THREE.Mesh(unitSphere, mat);
+  mesh.scale.set(sx, sy, sz);
+  return mesh;
+};
+
+const HEAD = { x: 1.12, y: 1.03, z: 1.0 };
+const FORWARD = new THREE.Vector3(0, 0, 1);
+
+function headSurface(u, v, lift = 0) {
+  const w = Math.sqrt(Math.max(0, 1 - u * u - v * v));
+  const point = new THREE.Vector3(HEAD.x * u, HEAD.y * v, HEAD.z * w);
+  const normal = new THREE.Vector3(point.x / HEAD.x ** 2, point.y / HEAD.y ** 2, point.z / HEAD.z ** 2).normalize();
+  return { point: point.addScaledVector(normal, lift), normal };
+}
+
+function placeOnFace(object, u, v, lift = 0) {
+  const { point, normal } = headSurface(u, v, lift);
+  object.position.copy(point);
+  object.quaternion.setFromUnitVectors(FORWARD, normal);
+  return object;
+}
+
+function roundedTube(points, radius, material) {
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, radius, 12), material));
+  for (const end of [points[0], points.at(-1)]) {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), material);
+    cap.position.copy(end);
+    group.add(cap);
+  }
+  return group;
+}
+
+function faceStroke(points2d, radius) {
+  const flat = new THREE.CatmullRomCurve3(points2d.map(([u, v]) => new THREE.Vector3(u, v, 0)));
+  return roundedTube(flat.getPoints(48).map((p) => headSurface(p.x, p.y, 0.006).point), radius, inkMat);
+}
+
+function faceShape(points, lift, material) {
+  const loop = new THREE.CatmullRomCurve3(points.map(([u, v]) => new THREE.Vector3(u, v, 0)), true);
+  const geometry = new THREE.ShapeGeometry(new THREE.Shape(loop.getPoints(64).map((p) => new THREE.Vector2(p.x, p.y))));
+  const position = geometry.attributes.position;
+  for (let i = 0; i < position.count; i++) {
+    const { point } = headSurface(position.getX(i), position.getY(i), lift);
+    position.setXYZ(i, point.x, point.y, point.z);
+  }
+  geometry.computeVertexNormals();
+  return new THREE.Mesh(geometry, material);
+}
+
+const usagi = new THREE.Group();
+scene.add(usagi);
+const bounce = new THREE.Group();
+usagi.add(bounce);
+const headGroup = new THREE.Group();
+headGroup.userData.part = 'head';
+bounce.add(headGroup);
+const HEAD_SCALE = BABY ? 1.06 : 1;
+
+headGroup.add(ellipsoid(furMat, HEAD.x, HEAD.y, HEAD.z));
+addHitProxy(headGroup, HEAD.x, HEAD.y, HEAD.z);
+
+const EYE = { x: 0.15, y: 0.168, z: 0.06 };
+const eyeDomeZ = (x, y) => EYE.z * Math.sqrt(Math.max(0, 1 - (x / EYE.x) ** 2 - (y / EYE.y) ** 2));
+const onEyeDome = (points, inset = 0.002) => points.map(([x, y]) => new THREE.Vector3(x, y, eyeDomeZ(x, y) - inset));
+
+function makeSparkleEye() {
+  const eye = new THREE.Group();
+  eye.add(ellipsoid(inkMat, EYE.x, EYE.y, EYE.z));
+  const shine = ellipsoid(sparkleMat, 0.058, 0.05, 0.012);
+  shine.position.set(0, 0.062, eyeDomeZ(0, 0.062) - 0.004);
+  eye.add(shine, roundedTube(onEyeDome([[-0.056, -0.088], [-0.03, -0.106], [0, -0.112], [0.03, -0.106], [0.056, -0.088]]), 0.013, sparkleMat));
+  return eye;
+}
+
+function makeTearyEye() {
+  const eye = makeSparkleEye();
+  eye.scale.setScalar(1.1);
+  const extraShine = ellipsoid(sparkleMat, 0.026, 0.026, 0.008);
+  extraShine.position.set(-0.062, 0.01, eyeDomeZ(-0.062, 0.01) - 0.002);
+  const secondShine = ellipsoid(sparkleMat, 0.016, 0.016, 0.006);
+  secondShine.position.set(0.07, -0.02, eyeDomeZ(0.07, -0.02) - 0.002);
+  eye.add(extraShine, secondShine, roundedTube(onEyeDome([[-0.13, -0.08], [-0.07, -0.15], [0, -0.165], [0.07, -0.15], [0.13, -0.08]], -0.012), 0.02, waterMat));
+  return eye;
+}
+
+function makeRingEye() {
+  const eye = new THREE.Group();
+  eye.add(ellipsoid(inkMat, 0.11, 0.12, 0.04));
+  const white = ellipsoid(sparkleMat, 0.07, 0.078, 0.008);
+  white.position.z = 0.035;
+  eye.add(white);
+  return eye;
+}
+
+function makeSmileEye() {
+  const eye = new THREE.Group();
+  const arc = [[-0.1, -0.035], [-0.06, 0.035], [0, 0.065], [0.06, 0.035], [0.1, -0.035]].map(([x, y]) => new THREE.Vector3(x, y, 0.012));
+  eye.add(roundedTube(arc, 0.026, inkMat));
+  return eye;
+}
+
+const EYE_MAKERS = { sparkle: makeSparkleEye, teary: makeTearyEye, ring: makeRingEye, smile: makeSmileEye };
+const eyeSets = Object.fromEntries(Object.entries(EYE_MAKERS).map(([name, make]) => [
+  name,
+  [-1, 1].map((side) => {
+    const eye = placeOnFace(make(), side * 0.34, 0.04, -0.012);
+    headGroup.add(eye);
+    return eye;
+  }),
+]));
+
+const omegaBowl = (side) => [[0, -0.325], [side * 0.018, -0.36], [side * 0.058, -0.384], [side * 0.105, -0.382], [side * 0.143, -0.357], [side * 0.165, -0.315]];
+
+const mouthClosed = new THREE.Group();
+mouthClosed.add(
+  faceStroke(omegaBowl(-1), 0.021), faceStroke(omegaBowl(1), 0.021),
+  faceStroke([[0, -0.245], [0, -0.325]], 0.021),
+  faceStroke([[-0.06, -0.458], [-0.032, -0.482], [0, -0.49], [0.032, -0.482], [0.06, -0.458]], 0.021),
+);
+
+const tongueOutline = [];
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  tongueOutline.push([0.058 * Math.cos(a), -0.497 + 0.043 * Math.sin(a)]);
+}
+const mouthOpen = new THREE.Group();
+mouthOpen.add(
+  faceShape([[0, -0.312], [0.022, -0.346], [0.05, -0.375], [0.075, -0.39], [0.092, -0.45], [0.067, -0.53], [0, -0.562], [-0.067, -0.53], [-0.092, -0.45], [-0.075, -0.39], [-0.05, -0.375], [-0.022, -0.346]], 0.011, cavityMat),
+  faceShape([[0, -0.33], [0.035, -0.365], [0, -0.4], [-0.035, -0.365]], 0.012, cavityMat),
+  faceShape(tongueOutline, 0.015, tongueMat),
+  faceStroke(omegaBowl(-1), 0.021), faceStroke(omegaBowl(1), 0.021),
+  faceStroke([[0.075, -0.388], [0.092, -0.45], [0.067, -0.53], [0, -0.562], [-0.067, -0.53], [-0.092, -0.45], [-0.075, -0.388]], 0.019),
+  faceStroke([[-0.045, -0.615], [0, -0.638], [0.045, -0.615]], 0.019),
+);
+
+const mouthWavy = new THREE.Group();
+mouthWavy.add(
+  faceStroke([[-0.15, -0.335], [-0.1, -0.312], [-0.05, -0.352], [0, -0.327], [0.05, -0.352], [0.1, -0.312], [0.15, -0.335]], 0.02),
+  faceStroke([[0.015, -0.415], [0.045, -0.448], [0.028, -0.49]], 0.018),
+);
+const MOUTHS = { closed: mouthClosed, open: mouthOpen, wavy: mouthWavy };
+headGroup.add(mouthClosed, mouthOpen, mouthWavy);
+
+const sweatDrop = new THREE.Group();
+const dropBulb = ellipsoid(waterMat, 0.075, 0.085, 0.05);
+const dropTip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.13, 24), waterMat);
+dropTip.position.y = 0.1;
+dropTip.scale.z = 0.7;
+const dropShine = ellipsoid(sparkleMat, 0.018, 0.026, 0.006);
+dropShine.position.set(-0.025, 0.01, 0.048);
+sweatDrop.add(dropBulb, dropTip, dropShine);
+placeOnFace(sweatDrop, 0.84, 0.28, 0.04);
+sweatDrop.scale.setScalar(1.5);
+sweatDrop.rotation.z += -0.35;
+headGroup.add(sweatDrop);
+
+const cheeks = [-1, 1].map((side) => {
+  const cheek = new THREE.Group();
+  cheek.userData = { part: 'cheek', side };
+  const squishTarget = new THREE.Group();
+  squishTarget.add(ellipsoid(cheekMat, 0.2, 0.18, 0.026));
+  const lineGeo = new THREE.CapsuleGeometry(0.015, 0.085, 6, 10);
+  for (const dx of [-0.105, -0.035, 0.035, 0.105]) {
+    const line = new THREE.Mesh(lineGeo, cheekLineMat);
+    line.position.set(dx, 0, 0.024);
+    line.rotation.z = -0.12;
+    squishTarget.add(line);
+  }
+  cheek.add(squishTarget);
+  addHitProxy(cheek, 0.24, 0.22, 0.1);
+  headGroup.add(placeOnFace(cheek, side * 0.635, -0.27, -0.008));
+
+  const leftBrow = [[-0.68, 0.15], [-0.63, 0.42], [-0.48, 0.58], [-0.32, 0.63]];
+  headGroup.add(faceStroke(leftBrow.map(([u, v]) => [u * -side, v]), 0.03));
+  return { group: squishTarget, side, squish: spring() };
+});
+
+const ears = [-1, 1].map((side) => {
+  const pivot = new THREE.Group();
+  pivot.userData = { part: 'ear', side };
+  pivot.position.set(side * 0.36, 0.82, -0.08);
+  const outer = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.82, 16, 32), furMat);
+  outer.scale.z = 0.62;
+  outer.position.y = 0.62;
+  const inner = ellipsoid(pinkMat, 0.112, 0.44, 0.065);
+  inner.position.set(0, 0.7, 0.068);
+  pivot.add(outer, inner);
+  addHitProxy(pivot, 0.2, 0.62, 0.14).position.y = 0.62;
+  headGroup.add(pivot);
+  return { pivot, side, flop: spring(), flick: spring() };
+});
+
+const body = new THREE.Group();
+body.userData.part = 'body';
+body.position.y = -1.04;
+if (BABY) { body.scale.setScalar(0.93); }
+bounce.add(body);
+body.add(ellipsoid(furMat, 0.82, 0.62, 0.72));
+addHitProxy(body, 0.95, 0.75, 0.8);
+const arms = [-1, 1].map((side) => {
+  const shoulder = new THREE.Group();
+  shoulder.position.set(side * 0.7, 0.16, 0.12);
+  const arm = ellipsoid(furMat, 0.13, 0.21, 0.13);
+  arm.position.y = -0.16;
+  shoulder.add(arm);
+  shoulder.rotation.z = side * 0.6;
+  body.add(shoulder);
+  return { shoulder, side };
+});
+for (const side of [-1, 1]) {
+  const foot = ellipsoid(furMat, 0.2, 0.14, 0.25);
+  foot.position.set(side * 0.34, -0.58, 0.14);
+  body.add(foot);
+}
+
+const GROUND_Y = -1.76;
+const shadowCanvas = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
+const shadowCtx = shadowCanvas.getContext('2d');
+const shadowGradient = shadowCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+shadowGradient.addColorStop(0, 'rgba(5,2,12,0.55)');
+shadowGradient.addColorStop(1, 'rgba(5,2,12,0)');
+shadowCtx.fillStyle = shadowGradient;
+shadowCtx.fillRect(0, 0, 128, 128);
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 1.6),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }),
+);
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = GROUND_Y;
+scene.add(shadow);
+
+const FRAME = { top: 2.45, bottom: GROUND_Y - 0.08, halfWidth: 1.5 };
+function frameCamera() {
+  const { clientWidth: w, clientHeight: h } = stage;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const halfHeight = (FRAME.top - FRAME.bottom) / 2 / 0.94;
+  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const distance = Math.max(halfHeight / Math.tan(halfFov), FRAME.halfWidth / 0.92 / (Math.tan(halfFov) * camera.aspect));
+  const centerY = (FRAME.top + FRAME.bottom) / 2 + 0.05;
+  camera.position.set(0, centerY + distance * 0.12, distance);
+  camera.lookAt(0, centerY, 0);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', () => { frameCamera(); requestRender(); });
+frameCamera();
+
+function spring() { return { x: 0, v: 0 }; }
+function stepSpring(s, dt, k = 160, c = 11) {
+  s.v += (-k * s.x - c * s.v) * dt;
+  s.x += s.v * dt;
+  return s.x;
+}
+
+const clock = new THREE.Clock();
+let simTime = 0;
+const EXPRESSIONS = {
+  normal: { eyes: 'sparkle', mouth: 'closed', cheek: 1 },
+  happy: { eyes: 'sparkle', mouth: 'open', cheek: 1.12, line: 'Yaha!' },
+  joy: { eyes: 'smile', mouth: 'open', cheek: 1.2, line: 'Fu~n' },
+  content: { eyes: 'smile', mouth: 'closed', cheek: 1.16 },
+  surprised: { eyes: 'ring', mouth: 'wavy', cheek: 0.9, sweat: true, line: 'Haa?' },
+  pleading: { eyes: 'teary', mouth: 'wavy', cheek: 1.08, line: 'Uu…' },
+};
+let cheekScale = 1, cheekTarget = 1, surpriseStart = -10, expressionTimer;
+function setExpression(name, holdMs = 0) {
+  const expression = EXPRESSIONS[name];
+  for (const [eyeName, pair] of Object.entries(eyeSets)) {
+    for (const eye of pair) { eye.visible = eyeName === expression.eyes; }
+  }
+  for (const [mouthName, mouth] of Object.entries(MOUTHS)) { mouth.visible = mouthName === expression.mouth; }
+  sweatDrop.visible = Boolean(expression.sweat);
+  cheekTarget = expression.cheek;
+  if (name === 'surprised') { surpriseStart = simTime; }
+  document.querySelectorAll('[data-expression]').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.expression === name)));
+  clearTimeout(expressionTimer);
+  if (holdMs) { expressionTimer = setTimeout(() => setExpression('normal'), holdMs / TIME_SCALE); }
+  requestRender();
+}
+
+let soundOn = true;
+try { soundOn = localStorage.getItem('usagi-sound') !== 'off'; } catch { /* storage blocked */ }
+soundButton.setAttribute('aria-pressed', String(soundOn));
+soundButton.addEventListener('click', () => {
+  soundOn = !soundOn;
+  soundButton.setAttribute('aria-pressed', String(soundOn));
+  try { localStorage.setItem('usagi-sound', soundOn ? 'on' : 'off'); } catch { /* storage blocked */ }
+});
+
+const CHIRPS = {
+  poke: { from: 980, to: 1560, seconds: 0.11 },
+  pat: { from: 620, to: 900, seconds: 0.16 },
+  jump: { from: 520, to: 1250, seconds: 0.2 },
+  surprised: { from: 820, to: 440, seconds: 0.26 },
+  pet: { from: 1180, to: 1320, seconds: 0.14 },
+  plead: { from: 700, to: 560, seconds: 0.3 },
+};
+let audio;
+const prepareAudio = () => { try { audio = new AudioContext(); } catch { audio = null; } };
+(window.requestIdleCallback ?? setTimeout)(prepareAudio);
+function chirp(kind) {
+  if (!soundOn) { return; }
+  if (!audio) { return; }
+  const { from, to, seconds } = CHIRPS[kind];
+  const start = audio.currentTime;
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+  gain.connect(audio.destination);
+  for (const [multiplier, level] of [[1, 1], [2, 0.18]]) {
+    const osc = audio.createOscillator();
+    const partial = audio.createGain();
+    partial.gain.value = level;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(from * multiplier, start);
+    osc.frequency.exponentialRampToValueAtTime(to * multiplier, start + seconds * 0.8);
+    osc.connect(partial).connect(gain);
+    osc.start(start);
+    osc.stop(start + seconds + 0.02);
+  }
+}
+
+const SPARK_SHAPES = [
+  '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 16l-5 2.8 1.2-5.6L4 9.4l5.6-.6z" fill="#ffd66e" stroke="#ffd66e" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#ffb8cb"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 16l-5 2.8 1.2-5.6L4 9.4l5.6-.6z" fill="#fff1c2" stroke="#fff1c2" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M10 17.5V5.5l8-2v11" fill="none" stroke="#ffc9d6" stroke-width="2.2" stroke-linecap="round"/><circle cx="7.5" cy="17.5" r="2.8" fill="#ffc9d6"/><circle cx="15.5" cy="15" r="2.8" fill="#ffc9d6"/></svg>',
+];
+const projected = new THREE.Vector3();
+function spawnSparks(count, anchor, spread = 1) {
+  if (reduceMotion) { return; }
+  anchor.updateWorldMatrix(true, false);
+  projected.setFromMatrixPosition(anchor.matrixWorld).project(camera);
+  const rect = stage.getBoundingClientRect();
+  const x = rect.left + (projected.x + 1) / 2 * rect.width;
+  const y = rect.top + (1 - projected.y) / 2 * rect.height;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'spark';
+    spark.innerHTML = SPARK_SHAPES[(Math.random() * SPARK_SHAPES.length) | 0];
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2 * spread;
+    const distance = 60 + Math.random() * 60;
+    spark.style.cssText = `--x:${x}px;--y:${y}px;--dx:${Math.cos(angle) * distance}px;--dy:${Math.sin(angle) * distance}px;--r:${(Math.random() - 0.5) * 120}deg;width:${26 + Math.random() * 14}px;height:${26 + Math.random() * 14}px`;
+    spark.addEventListener('animationend', () => spark.remove());
+    sparkLayer.append(spark);
+  }
+}
+const sparkAnchors = {
+  head: new THREE.Object3D(),
+  cheek: [-1, 1].map(() => new THREE.Object3D()),
+};
+sparkAnchors.head.position.set(0, 0.75, 0.75);
+headGroup.add(sparkAnchors.head);
+sparkAnchors.cheek.forEach((anchor, i) => {
+  anchor.position.copy(headSurface((i ? 1 : -1) * 0.7, -0.2, 0.05).point);
+  headGroup.add(anchor);
+});
+
+let bubbleTimer;
+function say(line) {
+  if (!line) { return; }
+  bubble.textContent = line;
+  bubble.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1200 / TIME_SCALE);
+}
+
+let lastInteraction = -10;
+const headPat = spring(), headPoke = spring(), headSquish = spring();
+let jumpStart = -1, cheerIndex = 0, hopStart = -10, idleAction = null, nextIdleAt = 6;
+const CHEERS = ['Yaha!', 'Ura!'];
+
+function react(part, side) {
+  lastInteraction = simTime;
+  idleAction = null;
+  if (part === 'cheek') {
+    const cheek = cheeks.find((c) => c.side === side);
+    cheek.squish.v += 14;
+    headPoke.v += -side * 5;
+    headSquish.v += 10;
+    setExpression('joy', 1100);
+    say('Fu!');
+    chirp('poke');
+    spawnSparks(3, sparkAnchors.cheek[side < 0 ? 0 : 1], 0.6);
+  } else if (part === 'head') {
+    headPat.v += 9;
+    for (const ear of ears) { ear.flop.v += 9; }
+    setExpression('joy', 1100);
+    say('Fu~n');
+    chirp('pat');
+    spawnSparks(3, sparkAnchors.head, 0.8);
+  } else if (part === 'ear') {
+    const ear = ears.find((e) => e.side === side);
+    ear.flick.v += side * 14;
+    ear.flop.v -= 6;
+    setExpression('surprised', 900);
+    say('Iyaa!');
+    chirp('surprised');
+  } else {
+    jump();
+  }
+  requestRender();
+}
+
+function jump() {
+  if (jumpStart >= 0) { return; }
+  lastInteraction = simTime;
+  idleAction = null;
+  jumpStart = simTime;
+  setExpression('happy', 1700);
+  say(CHEERS[cheerIndex++ % CHEERS.length]);
+  chirp('jump');
+  spawnSparks(5, sparkAnchors.head, 1.1);
+  requestRender();
+}
+
+const raycaster = new THREE.Raycaster();
+raycaster.layers.set(HIT_LAYER);
+const pointerNdc = new THREE.Vector2();
+function partAt(clientX, clientY) {
+  const rect = stage.getBoundingClientRect();
+  pointerNdc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(pointerNdc, camera);
+  const hit = raycaster.intersectObject(usagi, true)[0];
+  let node = hit?.object;
+  while (node && !node.userData.part) { node = node.parent; }
+  return node ? { part: node.userData.part, side: node.userData.side ?? 0 } : { part: 'none', side: 0 };
+}
+
+const drag = { active: false, mode: 'none', target: null, moved: 0, lastX: 0, lastY: 0, yawVel: 0, petSince: 0, lastPetFx: 0 };
+const petTilt = spring();
+let yaw = 0, pitch = 0, lookX = 0, lookY = 0;
+function aimAt(e) {
+  const rect = stage.getBoundingClientRect();
+  lookX = THREE.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+  lookY = THREE.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+}
+stage.addEventListener('pointerdown', (e) => {
+  Object.assign(drag, { active: true, mode: 'pending', moved: 0, lastX: e.clientX, lastY: e.clientY, target: partAt(e.clientX, e.clientY) });
+  aimAt(e);
+  stage.setPointerCapture(e.pointerId);
+  lastInteraction = simTime;
+  requestRender();
+});
+stage.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' && !drag.active) {
+    aimAt(e);
+    requestRender();
+  }
+  if (!drag.active) { return; }
+  const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY;
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  drag.lastX = e.clientX; drag.lastY = e.clientY;
+  lastInteraction = simTime;
+  if (drag.mode === 'pending' && drag.moved > 8) {
+    drag.mode = drag.target.part === 'head' ? 'pet' : 'rotate';
+    if (drag.mode === 'pet') {
+      drag.petSince = simTime;
+      setExpression('content');
+      idleAction = null;
+    }
+  }
+  if (drag.mode === 'pet') {
+    petTilt.v += dx * 0.06;
+    for (const ear of ears) { ear.flop.v += Math.abs(dx) * 0.04; }
+    if (simTime - drag.lastPetFx > 0.45) {
+      drag.lastPetFx = simTime;
+      chirp('pet');
+      spawnSparks(1, sparkAnchors.head, 0.9);
+    }
+  } else if (drag.mode === 'rotate') {
+    yaw += dx * 0.012;
+    drag.yawVel = dx * 0.012 * 60;
+    pitch = THREE.MathUtils.clamp(pitch + dy * 0.006, -0.35, 0.35);
+  }
+  requestRender();
+});
+stage.addEventListener('pointerup', () => {
+  if (!drag.active) { return; }
+  if (drag.mode === 'pending') {
+    react(drag.target.part, drag.target.side);
+  } else if (drag.mode === 'pet') {
+    setExpression('joy', 1200);
+    say('Fu~n');
+    spawnSparks(3, sparkAnchors.head, 0.8);
+  }
+  drag.active = false;
+  drag.mode = 'none';
+});
+stage.addEventListener('pointercancel', () => { drag.active = false; drag.mode = 'none'; });
+document.addEventListener('pointerdown', () => { if (audio?.state === 'suspended') { audio.resume(); } }, { capture: true });
+let stageVisible = true;
+new IntersectionObserver((entries) => {
+  stageVisible = entries[0].isIntersecting;
+  if (stageVisible) { clock.getDelta(); requestRender(); }
+}).observe(stage);
+window.usagiCheer = () => {
+  if (!stageVisible) { return; }
+  setExpression('joy', 1100);
+  say('Yaha!');
+  spawnSparks(3, sparkAnchors.head, 0.8);
+};
+document.querySelectorAll('[data-expression]').forEach((chip) => chip.addEventListener('click', () => {
+  const name = chip.dataset.expression;
+  setExpression(name);
+  say(EXPRESSIONS[name].line);
+  if (name === 'surprised') { chirp('surprised'); }
+  if (name === 'pleading') { chirp('plead'); }
+  if (name === 'happy' || name === 'joy') { chirp('poke'); spawnSparks(3, sparkAnchors.head, 0.8); }
+  lastInteraction = simTime;
+}));
+
+const easeOut = (t) => 1 - (1 - t) ** 3;
+const easeIn = (t) => t * t;
+const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+function jumpPose(t) {
+  if (t < 0.12) { return { y: 0, sy: 1 - 0.14 * easeOut(t / 0.12), spin: 0 }; }
+  if (t < 0.6) {
+    const q = (t - 0.12) / 0.48;
+    return { y: 0.6 * Math.sin(Math.PI * q), sy: 1 + 0.08 * Math.cos(Math.PI * q), spin: Math.PI * 2 * easeInOut(q) };
+  }
+  if (t < 0.72) { return { y: 0, sy: 1 - 0.12 * Math.sin(Math.PI * (t - 0.6) / 0.12), spin: 0 }; }
+  const q = (t - 0.72) / 0.28;
+  return { y: 0, sy: 1 + 0.04 * Math.sin(q * Math.PI * 2) * (1 - q), spin: 0 };
+}
+
+const ENTRANCE_SECONDS = 1.0;
+let entranceStart = -1;
+let entrancePending = !reduceMotion && !SKIP_ENTRANCE;
+function entrancePose(t) {
+  if (t < 0.42) { return { y: 3.4 * (1 - easeIn(t / 0.42)), sy: 1.06 }; }
+  if (t < 0.58) { return { y: 0, sy: 1 - 0.28 * Math.sin(Math.PI * (t - 0.42) / 0.16) }; }
+  if (t < 0.86) { return { y: 0.28 * Math.sin(Math.PI * (t - 0.58) / 0.28), sy: 1.04 }; }
+  return { y: 0, sy: 1 - 0.07 * Math.sin(Math.PI * (t - 0.86) / 0.14) };
+}
+
+const IDLE_ACTIONS = ['hop', 'wiggle', 'wave', 'earFlick', 'lookAround'];
+const IDLE_SECONDS = { hop: 0.55, wiggle: 1.6, wave: 1.7, earFlick: 0.6, lookAround: 1.8 };
+function startIdleAction(name, time) {
+  idleAction = { name, start: time, side: Math.random() < 0.5 ? -1 : 1, look: (Math.random() - 0.5) * 1.2 };
+  if (name === 'earFlick') {
+    const ear = ears.find((e) => e.side === idleAction.side);
+    ear.flick.v += idleAction.side * 18;
+    ear.flop.v -= 5;
+  }
+  if (name === 'wave') { say('Yaha!'); }
+}
+
+let nextBlink = 1.8, blinkStart = -1, prevY = 0, prevVel = 0, lastDraw = 0, rafId = 0;
+const JUMP_SECONDS = 1.0;
+
+function update(dt, time) {
+  const idle = reduceMotion ? 0 : 1;
+  let pose = { y: entrancePending ? 3.4 : 0, sy: 1, spin: 0 };
+  if (entranceStart >= 0) {
+    const t = (time - entranceStart) / ENTRANCE_SECONDS;
+    if (t >= 1) {
+      entranceStart = -1;
+      startIdleAction('wave', time);
+      setExpression('happy', 1600);
+      chirp('jump');
+      spawnSparks(5, sparkAnchors.head, 1.1);
+    } else {
+      pose = { ...entrancePose(t), spin: 0 };
+    }
+  }
+  if (jumpStart >= 0) {
+    const t = (time - jumpStart) / JUMP_SECONDS;
+    if (t >= 1) { jumpStart = -1; } else { pose = jumpPose(t); }
+  }
+
+  if (idle && !idleAction && entranceStart < 0 && jumpStart < 0 && !drag.active && time - lastInteraction > 3 && time > nextIdleAt) {
+    startIdleAction(IDLE_ACTIONS[(Math.random() * IDLE_ACTIONS.length) | 0], time);
+  }
+  let wiggle = 0, waveLift = 0, waveSide = 1, idleLook = 0;
+  if (idleAction) {
+    const t = (time - idleAction.start) / IDLE_SECONDS[idleAction.name];
+    if (t >= 1) {
+      idleAction = null;
+      nextIdleAt = time + 4 + Math.random() * 3;
+    } else {
+      const envelope = Math.sin(Math.PI * t);
+      if (idleAction.name === 'hop') {
+        const q = t;
+        pose.y += 0.2 * Math.max(0, Math.sin(Math.PI * (q - 0.15) / 0.7));
+        pose.sy *= q < 0.15 ? 1 - 0.08 * Math.sin(Math.PI * q / 0.15) : (q > 0.85 ? 1 - 0.06 * Math.sin(Math.PI * (q - 0.85) / 0.15) : 1.03);
+      } else if (idleAction.name === 'wiggle') {
+        wiggle = 0.11 * Math.sin(t * Math.PI * 2 * 3) * envelope;
+        pose.y += 0.04 * Math.abs(Math.sin(t * Math.PI * 2 * 3)) * envelope;
+      } else if (idleAction.name === 'wave') {
+        waveLift = Math.min(1, t / 0.2, (1 - t) / 0.2);
+        waveSide = idleAction.side;
+      } else if (idleAction.name === 'lookAround') {
+        idleLook = idleAction.look * envelope;
+      }
+    }
+  }
+
+  if (!drag.active || drag.mode !== 'rotate') {
+    yaw += drag.yawVel * dt;
+    drag.yawVel *= Math.exp(-4 * dt);
+    const swayTarget = 0.22 * Math.sin(time * 0.45) * idle;
+    if (Math.abs(drag.yawVel) < 0.05) { yaw += (swayTarget - yaw) * (1 - Math.exp(-0.8 * dt)); }
+    pitch *= Math.exp(-2.5 * dt);
+  }
+  usagi.rotation.set(pitch, yaw + pose.spin, 0);
+
+  const breathe = 1 + 0.018 * Math.sin(time * 2.1) * idle;
+  bounce.position.y = pose.y;
+  bounce.scale.set(1 / Math.sqrt(pose.sy), pose.sy * breathe, 1 / Math.sqrt(pose.sy));
+  const shockT = (time - surpriseStart) / 0.6;
+  bounce.rotation.set(shockT < 1 ? -0.22 * Math.sin(Math.PI * shockT) : 0, 0, wiggle);
+
+  const pat = stepSpring(headPat, dt, 140, 10);
+  const poke = stepSpring(headPoke, dt, 150, 11);
+  const tilt = stepSpring(petTilt, dt, 40, 9);
+  const squish = stepSpring(headSquish, dt, 170, 10);
+  headGroup.scale.set(HEAD_SCALE * (1 + 0.08 * pat - 0.1 * squish), HEAD_SCALE * (1 - 0.14 * pat + 0.06 * squish), HEAD_SCALE);
+  headGroup.position.x = -0.18 * poke;
+  headGroup.rotation.z = 0.045 * Math.sin(time * 0.8) * idle + 0.25 * poke - THREE.MathUtils.clamp(tilt, -0.3, 0.3) * 0.5;
+  headGroup.rotation.y += ((lookX + idleLook) * 0.25 - headGroup.rotation.y) * (1 - Math.exp(-5 * dt));
+  headGroup.rotation.x += (lookY * 0.12 - headGroup.rotation.x) * (1 - Math.exp(-5 * dt));
+
+  for (const cheek of cheeks) {
+    const squish = stepSpring(cheek.squish, dt, 220, 13);
+    cheek.group.scale.set(cheekScale * (1 + 0.45 * squish), cheekScale * (1 - 0.34 * squish), 1);
+  }
+  cheekScale += (cheekTarget - cheekScale) * (1 - Math.exp(-10 * dt));
+
+  const vel = dt > 0 ? (pose.y - prevY) / dt : 0;
+  const acc = dt > 0 ? (vel - prevVel) / dt : 0;
+  prevY = pose.y; prevVel = vel;
+  const petting = drag.mode === 'pet' ? 1 : 0;
+  for (const ear of ears) {
+    ear.flop.v += acc * 0.035 * dt * 60 / 60;
+    const flop = THREE.MathUtils.clamp(stepSpring(ear.flop, dt, 120, 9), -0.7, 0.9);
+    const flick = stepSpring(ear.flick, dt, 260, 9);
+    ear.pivot.rotation.x = -flop - 0.05 - 0.35 * petting + 0.06 * Math.sin(time * 1.6 + ear.side) * idle;
+    ear.pivot.rotation.z = -ear.side * (0.08 + 0.04 * Math.sin(time * 1.1 + ear.side * 1.3) * idle + 0.5 * pat) + 0.25 * flick + ear.side * wiggle * 1.5;
+  }
+
+  for (const arm of arms) {
+    const raised = arm.side === waveSide ? waveLift : 0;
+    const waving = raised * 0.45 * Math.sin((time - (idleAction?.start ?? 0)) * Math.PI * 2 * 2.2);
+    arm.shoulder.rotation.z = arm.side * (0.6 + raised * 1.25 + waving) + wiggle * 0.8;
+    arm.shoulder.position.z = 0.12 + 0.22 * raised;
+    arm.shoulder.scale.setScalar(1 + 0.25 * raised);
+  }
+
+  if (idle && time > nextBlink && blinkStart < 0) { blinkStart = time; }
+  let lid = 1;
+  if (blinkStart >= 0) {
+    const b = (time - blinkStart) / 0.14;
+    if (b >= 1) { blinkStart = -1; nextBlink = time + 2.6 + Math.random() * 2.2; } else { lid = 1 - 0.9 * Math.sin(Math.PI * b); }
+  }
+  for (const name of ['sparkle', 'teary', 'ring']) {
+    for (const eye of eyeSets[name]) { eye.scale.y = lid * (name === 'teary' ? 1.1 : 1); }
+  }
+
+  const lift = Math.min(pose.y / 0.6, 1);
+  shadow.scale.setScalar(1 - 0.35 * lift);
+  shadow.material.opacity = 1 - 0.55 * lift;
+}
+
+let renderRequested = false;
+function requestRender() {
+  renderRequested = true;
+  if (!rafId && stageVisible) { rafId = requestAnimationFrame(loop); }
+}
+
+function isAnimating(time) {
+  return drag.active || jumpStart >= 0 || entranceStart >= 0 || Math.abs(drag.yawVel) > 0.05 || time - lastInteraction < 2.5 || time - surpriseStart < 0.6;
+}
+
+function loop(now) {
+  rafId = 0;
+  const dt = Math.min(clock.getDelta(), 1 / 30) * TIME_SCALE;
+  simTime += dt;
+  const time = simTime;
+  const busy = isAnimating(time);
+  const due = busy || renderRequested || (!reduceMotion && now - lastDraw >= 1000 / 30 - 2);
+  if (due) {
+    update(dt, time);
+    renderer.render(scene, camera);
+    lastDraw = now;
+    renderRequested = false;
+    document.body.dataset.ready = '1';
+  }
+  if (stageVisible && (!reduceMotion || busy)) { rafId = requestAnimationFrame(loop); }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; } else { clock.getDelta(); requestRender(); }
+});
+renderer.domElement.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  console.warn('[3d] fallback: context lost');
+});
+
+if (params.has('debug')) {
+  const anchorFor = {
+    cheekL: () => sparkAnchors.cheek[0], cheekR: () => sparkAnchors.cheek[1],
+    forehead: () => { const o = new THREE.Object3D(); o.position.copy(headSurface(0, 0.45, 0).point); headGroup.add(o); return o; },
+    earL: () => { const o = new THREE.Object3D(); o.position.set(0, 0.75, 0.1); ears[0].pivot.add(o); return o; },
+    belly: () => { const o = new THREE.Object3D(); o.position.set(0, -0.1, 0.72); body.add(o); return o; },
+  };
+  window.__usagi = {
+    screenOf(name) {
+      const anchor = anchorFor[name]();
+      anchor.updateWorldMatrix(true, false);
+      const v = new THREE.Vector3().setFromMatrixPosition(anchor.matrixWorld).project(camera);
+      const rect = stage.getBoundingClientRect();
+      return { x: rect.left + (v.x + 1) / 2 * rect.width, y: rect.top + (1 - v.y) / 2 * rect.height };
+    },
+    idle(name) { startIdleAction(name, simTime); requestRender(); },
+  };
+}
+setExpression('normal');
+for (const pair of Object.values(eyeSets)) { for (const eye of pair) { eye.visible = true; } }
+for (const mouth of Object.values(MOUTHS)) { mouth.visible = true; }
+sweatDrop.visible = true;
+renderer.compileAsync(scene, camera).then(() => {
+  setExpression('normal');
+  clock.getDelta();
+  if (entrancePending) {
+    entrancePending = false;
+    entranceStart = simTime;
+  }
+  requestRender();
+});
+</script>
+</body>
+</html>
